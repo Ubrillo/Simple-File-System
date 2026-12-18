@@ -7,7 +7,6 @@
 #include "folder.h"
 
 class FileSystem {
-
 public:
     virtual ~FileSystem()  = default;
 

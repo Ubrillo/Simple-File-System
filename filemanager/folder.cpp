@@ -1,60 +1,29 @@
 //
-// Created by ubril on 11/4/2026.
+// Created by ubril on 17-Dec-26.
 //
 
-#ifndef FILEMANAGER_FOLDER_H
-#define FILEMANAGER_FOLDER_H
-#include <map>
-#include <memory>
-#include "file.h"
-using std::map;
-using std::unique_ptr;
+#include "folder.h"
 
-class Folder : public Node{
-    friend class FileManager;
-
-private:
-    map<const string, unique_ptr<Node>> items;
-
-public:
-    using Node::Node;
-    Folder(const Folder&);
-    Folder& operator=(const Folder&);
-    size_t getSize() const;
-
-    void addFile(File&);
-    void addFolder(Folder&);
-    File* newFile(const string&, const string&);
-    Folder* newFolder(const string&);
-    const map<const string, unique_ptr<Node>>& getItems() const;
-    bool isFolder()  const override {return true;}
-    bool remove(const string&);
-    Folder* closeFolder() const;
-    Node* find(const string&) const;
-    string properties() const override;
-
-};
-
-inline void Folder::addFile(File &file) {
+void Folder::addFile(File &file) {
     unique_ptr<Node>file_ptr(new File(file));
     file_ptr->root = this;
     items.insert({file.name, std::move(file_ptr)});
 }
 
-inline void Folder::addFolder(Folder &folder) {
+void Folder::addFolder(Folder &folder) {
     unique_ptr<Node>folder_ptr(new Folder(folder));
     folder_ptr->root = this;
     items.insert({folder.name, std::move(folder_ptr)});
 }
 
-inline File* Folder::newFile(const string &name, const string& content="") {
+File* Folder::newFile(const string &name, const string& content="") {
     unique_ptr<Node>smp(new File(name, content, this));
     File* raw = dynamic_cast<File*>(smp.get());
     items.insert({name, std::move(smp)});
     return raw;
 }
 
-inline Folder* Folder::newFolder(const string &name) {
+Folder* Folder::newFolder(const string &name) {
     unique_ptr<Node>smp(new Folder(name, this));
     Folder* raw = dynamic_cast<Folder*>(smp.get());
     //items[name] = std::move(smp);
@@ -62,20 +31,20 @@ inline Folder* Folder::newFolder(const string &name) {
     return raw;
 }
 
-inline bool Folder::remove(const string &name) {
+bool Folder::remove(const string &name) {
     return items.erase(name);
 }
 
-inline Folder* Folder::closeFolder() const { return root; }
+Folder* Folder::closeFolder() const { return root; }
 
-inline const map<const string, unique_ptr<Node>>& Folder::getItems() const  { return items; }
+const map<const string, unique_ptr<Node>>& Folder::getItems() const  { return items; }
 
-inline Node* Folder::find(const string& name) const {
+Node* Folder::find(const string& name) const {
     auto it = items.find(name); //TO-DO: check what iterator is returned into auto
     return it == items.end() ? nullptr : it->second.get();
 }
 
-inline Folder::Folder(const Folder &f):Node(f) {
+Folder::Folder(const Folder &f):Node(f) {
     for (const auto& pair : f.getItems()) {
         Node* node = pair.second.get();
         if (node->isFolder()) {
@@ -93,7 +62,7 @@ inline Folder::Folder(const Folder &f):Node(f) {
     }
 }
 
-inline Folder& Folder::operator=(const Folder &rhs) {
+Folder& Folder::operator=(const Folder &rhs) {
     if (this == &rhs) return *this;
     Folder tmp(rhs);
     name = rhs.name;
@@ -104,7 +73,7 @@ inline Folder& Folder::operator=(const Folder &rhs) {
     return *this;
 }
 
-inline string Folder::properties() const  {
+string Folder::properties() const  {
     return  "name: " + name +
             "\nroot: " + (root && root->parent() ? root->name : "/") +
             "\npath: " + path() +
@@ -113,7 +82,7 @@ inline string Folder::properties() const  {
 
 
 ////////////////////////
-inline string Node::path() const {
+string Node::path() const {
     //if (!root) return "*/";
     vector<string>names;
     names.push_back(name);
@@ -134,15 +103,13 @@ inline string Node::path() const {
     return path;
 }
 
-inline  size_t Folder::getSize() const{
+ size_t Folder::getSize() const{
     return items.size();
 }
 
 
-inline string File::properties() const {
+string File::properties() const {
     return  "name: " + name +
         "\nroot: " + (root && root->parent() ? root->getName() : "/") +
         "\npath: " + path();
 }
-///////////////////
-#endif //FILEMANAGER_FOLDER_H
