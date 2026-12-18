@@ -1,10 +1,12 @@
 //
 // Created by ubril on 11/16/2026.
 //
-#include "shell.h"
-#include <iomanip>
 
-inline void Shell::run() {
+#include <iomanip>
+#include "shell.h"
+
+
+void Shell::run() {
     string line;
     while (running) {
         cout << fs.showCurrentFolder() << ">" << std::flush;
@@ -16,7 +18,8 @@ inline void Shell::run() {
 void Shell::add(const string& name,
     size_t minArgs,
     const string& usage,
-    function<void(const Args&)> fn) {
+    function<void(const Args&)> fn)
+{
     commands[name] = Command{std::move(fn), minArgs, usage};
 }
 

@@ -6,7 +6,6 @@
 #include <functional>
 #include <sstream>
 #include <iostream>
-#include "file_system.h"
 #include "file_manager.h"
 
 using std::cout;
@@ -37,7 +36,7 @@ public:
     void run();
 };
 
-inline void Shell::registerCommands() {
+void Shell::registerCommands() {
     add("pwd", 0, "pwd",
     [this](const Args&) {
         cout << fs.showCurrentFolder() << endl;
