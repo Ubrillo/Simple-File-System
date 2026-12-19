@@ -1,0 +1,1 @@
+/usr/bin/c++ -fsanitize=address CMakeFiles/filesystem.dir/shell.cpp.o CMakeFiles/filesystem.dir/folder.cpp.o CMakeFiles/filesystem.dir/file_manager.cpp.o -o filesystem 

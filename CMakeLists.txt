@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.28)
 
-project(FileManager)
+project(filesystem)
 
 set(CMAKE_CXX_STANDARD 11)
 
@@ -8,6 +8,17 @@ set(CMAKE_CXX_STANDARD 11)
 # Only ONE .cpp in a target may define main(), so main.cpp (the old
 # scratch test) is not listed here.
 
-add_subdirectory(source)
+add_subdirectory(src)
 
-add_subdirectory(filemanager)
+#add_subdirectory(include)
+
+target_compile_options(filesystem PRIVATE 
+    -Wall -Wextra -Wpedantic
+    -fsanitize=address
+    -fno-omit-frame-pointer
+    -g
+)
+
+target_link_options(filesystem PRIVATE
+    -fsanitize=address
+)
