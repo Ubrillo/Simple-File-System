@@ -1,0 +1,5 @@
+/home/ubrillo/FileManager/asan-build/CMakeFiles/edit_cache.dir
+/home/ubrillo/FileManager/asan-build/CMakeFiles/rebuild_cache.dir
+/home/ubrillo/FileManager/asan-build/src/CMakeFiles/filesystem.dir
+/home/ubrillo/FileManager/asan-build/src/CMakeFiles/edit_cache.dir
+/home/ubrillo/FileManager/asan-build/src/CMakeFiles/rebuild_cache.dir
