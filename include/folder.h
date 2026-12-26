@@ -14,14 +14,15 @@ using std::unique_ptr;
 
 class Folder : public Node{
     friend class FileManager;
+
 private:
-    map<const string, unique_ptr<Node>> items;
+    map<const string, unique_ptr<Node>> items{};
 
 public:
     using Node::Node;
     Folder(const Folder&);
     Folder& operator=(const Folder&);
-    size_t getSize() const;
+    bool operator==(const Folder&) const;
 
     void addFile(File&);
     void addFolder(Folder&);
@@ -33,7 +34,7 @@ public:
     Folder* closeFolder() const;
     Node* find(const string&) const;
     string properties() const override;
-
+    size_t getSize() const;
 };
 ///////////////////
 #endif //FILEMANAGER_FOLDER_H

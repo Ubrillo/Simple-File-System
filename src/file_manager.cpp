@@ -2,6 +2,7 @@
 // Created by ubril on 17-Dec-26.
 //
 
+#include <stdexcept>
 #include "../include/file_manager.h"
 
 std::pair<string, string> splitPathName(const string&path) {
@@ -31,7 +32,6 @@ bool FileManager::remove(const string &path) {
     if (contains(node, cwd)) return false; //would delete cwd or an ancestor of it
     parent->remove(pair.first);
     return true;
-
 }
 
 bool FileManager::writeToFile
@@ -76,7 +76,12 @@ File* FileManager::newFile(const string &path, const string& content="") const {
 //     return false;
 // }
 
-void FileManager::closeFolder() { cwd = cwd->closeFolder(); }
+void FileManager::closeFolder() {
+    if (!cwd->parent()) {
+        throw std::runtime_error("closing root folder is forbidden");
+    }
+    cwd = cwd->closeFolder();
+}
 
 string FileManager::properties() const { return cwd->properties(); }
 
@@ -128,12 +133,12 @@ bool FileManager::openFolder(const string &path)  {
 }
 
 string FileManager::showCurrentFolder() const {
-    if (cwd == root.get()) return "/";
+    if (cwd == root.get()) return "@/";
     vector<string>names;
     for (const Folder* f = cwd; f->parent(); f = f->parent()) {
         names.push_back(f->getName());
     }
-    string path;
+    string path="@";
     for (vector<string>::reverse_iterator it = names.rbegin();
         it!=names.rend();
         ++it) {
@@ -198,15 +203,9 @@ string FileManager::list(const string& path = ".") const {
     return content;
 }
 
-bool FileManager::newFolder(const string& path) const {
-    auto slash = path.find_last_of('/');
-    string parentPath = (slash == string::npos) ? "." :
-        (slash == 0) ? "/" : path.substr(0, slash);
-
-    string name = (slash == string::npos) ? path : path.substr(slash+1);
-    if (name.empty() || name == "." || name == "..") return false;
-
-    Folder* parent = resolveDirectory(parentPath);
-    if (parent->find(name)) return false;
-    return parent && parent->newFolder(name);
+Folder* FileManager::newFolder(const string& path) const {
+    auto pair = splitPathName(path);
+    Folder* parent = resolveDirectory(pair.second);
+    //if (parent->find(pair.first)) return false;
+    return (parent && !parent->find(pair.first) ? parent->newFolder(pair.first) : nullptr);
 }
