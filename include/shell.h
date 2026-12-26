@@ -74,7 +74,7 @@ void Shell::registerCommands() {
     add("copy", 2, "copy <from-path> <to-path>",
         [this](const Args& arg) {
             if (!fs.copy(arg[0], arg[1])) {
-                cout << "--------[ TERMINAL ]-------";
+                cout << "--------[ TERMINAL ]-------" << endl;
                 cout << "copy aborted!" << endl;
                 cout << "--------[ END ]---------" << endl;
             }
@@ -83,7 +83,7 @@ void Shell::registerCommands() {
     add ("move", 2, "move <from path> <to path>",
         [this](const Args& arg) {
             if (!fs.move(arg[0], arg[1])) {
-                cout << "--------[ TERMINAL ]-------";
+                cout << "--------[ TERMINAL ]-------" << endl;
                 cout << "move aborted!" << endl;
                 cout << "--------[ END ]---------" << endl;
             }
@@ -140,11 +140,11 @@ void Shell::registerCommands() {
     });
 
     add ("help", 0, "help", [this](const Args&) {
-       for (const auto& pair : commands) {
-           cout << "--------[ TERMINAL ]-------" << endl;
+        cout << "--------[ TERMINAL ]-------" << endl;
+        for (const auto& pair : commands) {
            cout << " " << pair.second.usage << endl;
-           cout << "--------[ END ]---------" << endl;
        }
+        cout << "--------[ END ]---------" << endl;
     });
 
     add("exit", 0, "exit", [this](const Args&) {
