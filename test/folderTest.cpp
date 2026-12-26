@@ -7,7 +7,6 @@
 #include "../include/folder.h"
 #include "../src/folder.cpp"
 
-
 TEST_CASE("Folder") {
     Folder folder{"folder"};
 

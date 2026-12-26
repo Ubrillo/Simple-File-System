@@ -15,14 +15,18 @@ FetchContent_MakeAvailable(googletest)
 
 enable_testing()
 
-add_executable(
-        nodeTester nodeTester.cpp
+add_executable( fileManagerTest )
+
+target_sources( fileManagerTest PRIVATE
+        fileManagerTest.cpp
+        ../src/file_manager.cpp
+        ../src/folder.cpp
 )
 
 target_link_libraries(
-        nodeTester
+        fileManagerTest
         GTest::gtest_main
 )
 
 include(GoogleTest)
-gtest_discover_tests(nodeTester)
+gtest_discover_tests(fileManagerTest)
