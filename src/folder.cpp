@@ -72,12 +72,19 @@ Folder& Folder::operator=(const Folder &rhs) {
     return *this;
 }
 
+bool Folder::operator==(const Folder& rhs) const {
+    if (items == rhs.getItems() && name == rhs.getName())
+        return true;
+    return false;
+}
+
 string Folder::properties() const  {
     return  "name: " + name +
-            "\nroot: " + (root && root->parent() ? root->name : "/") +
+            "\nroot: " + (root && root->parent() ? root->name : "@/") +
             "\npath: " + path() +
             "\nsize: " + std::to_string(items.size());
 }
+
 
 ////////////////////////
 string Node::path() const {
@@ -85,14 +92,12 @@ string Node::path() const {
     vector<string>names;
     names.push_back(name);
 
-
     for (const Folder* f = root; f && f->parent(); f = f->parent())
         names.push_back(f->name);
-
     if (names.empty())
-        return "/";
+        return "@/";
 
-    string path;
+    string path="@";
     for (vector<string>::reverse_iterator it = names.rbegin();
         it != names.rend();
         ++it) {
@@ -104,7 +109,6 @@ string Node::path() const {
  size_t Folder::getSize() const{
     return items.size();
 }
-
 
 string File::properties() const {
     return  "name: " + name +

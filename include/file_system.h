@@ -26,7 +26,7 @@ public:
 
     virtual File* newFile(const string&, const string& ="") const = 0;
 
-    virtual bool newFolder(const string&) const = 0;
+    virtual Folder* newFolder(const string&) const = 0;
 
     virtual bool copy(const string&, const string&) = 0;
 

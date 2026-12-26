@@ -1,7 +1,6 @@
 //
 // Created by ubril on 11/16/2026.
 //
-
 #include <iomanip>
 #include "../include/shell.h"
 
@@ -9,7 +8,7 @@
 void Shell::run() {
     string line;
     while (running) {
-        cout << fs.showCurrentFolder() << ">" << std::flush;
+        cout << fs.showCurrentFolder()  << ">" << std::flush;
         if (!getline(std::cin, line)) break;
         execute(line);
     }
@@ -70,6 +69,6 @@ void Shell::execute(const string& line) {
 
 int main() {
     FileManager fm;
-    Shell shell(fm);
+    Shell shell(fm, "sys");
     shell.run();
 }

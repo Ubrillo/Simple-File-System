@@ -10,9 +10,10 @@
 #include "folder.h"
 
 class FileManager : public FileSystem {
+
 private:
-    unique_ptr<Folder> root;
-    Folder* cwd;
+    unique_ptr<Folder> root{};
+    Folder* cwd{};
 
     Node* resolve(const string&) const;
     Folder* resolveDirectory(const string&) const;
@@ -21,19 +22,19 @@ private:
     bool addFolder(Folder &folder);
 
 public:
-    FileManager() : root(new Folder("")), cwd(root.get()){}
+    FileManager() : root(new Folder("@")), cwd(root.get()){}
+    Folder* newFolder(const string&) const override;
+    File* newFile(const string&, const string&) const override;
     bool openFolder(const string&)  override;
     void closeFolder();
-    File* newFile(const string&, const string&) const override;
-    bool newFolder(const string&) const override;
     bool remove(const string&) override;
     string properties() const;
-    bool cd(const string&);
+    //bool cd(const string&);
     string showCurrentFolder() const override;
     bool copy(const string&, const string&) override;
     bool move(const string&, const string&) override;
     string list(const string&) const override;
-    bool mkdir(const string&) const;
+    //bool mkdir(const string&) const;
     string info() const;
 
     bool writeToFile(const string&, const string&) const override;
@@ -41,7 +42,9 @@ public:
     string showInfo(const string&) const;
     //string showItemPath(const string& name) const override;
     Node* findItem(const string&) const override;
+
+    unique_ptr<Folder>& getRootFolder(){ return root; }
+    Folder* getcwd() { return cwd; }
+
 };
-
-
 #endif //FILEMANAGER_FILE_MANAGER_H
